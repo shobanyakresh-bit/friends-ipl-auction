@@ -102,7 +102,7 @@ function publicRoom(r){return {code:r.code,name:r.name,hostId:r.hostId,status:r.
 function emitRoom(r){io.to(r.code).emit("state",publicRoom(r));}
 function squadCount(r,t){return r.sold.filter(x=>x.team===t).length;}
 function releaseCount(r,t){return r.releases.filter(x=>x.team===t).length;}
-function remaining(r,t){return r.purse-r.sold.filter(x=>x.team===t).reduce((a,x)=>a+x.price,0)+r.releases.filter(x=>x.team===t).reduce((a,x)=>a+x.refund,0);}
+function remaining(r,t){return r.purse-r.sold.filter(x=>x.team===t).reduce((a,x)=>a+x.price,0)-r.releases.filter(x=>x.team===t).reduce((a,x)=>a+x.originalPrice,0)+r.releases.filter(x=>x.team===t).reduce((a,x)=>a+x.refund,0);}
 function log(r,t){r.log.push({at:new Date().toISOString(),text:t});}
 function currentPlayer(r){return r.players[r.current];}
 function activeHumanTeams(r){return new Set([...r.participants.values()].map(p=>p.team));}
